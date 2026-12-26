@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{% if task %}Editar{% else %}Nova{% endif %} tarefa | TaskFlow{% endblock %}
+{% block content %}
+<section class="form-panel">
+  <a class="back" href="{{ url_for('index') }}">← Voltar ao painel</a>
+  <h1>{% if task %}Editar tarefa{% else %}Criar tarefa{% endif %}</h1>
+  <form method="post" class="task-form">
+    <label for="title">Título *</label>
+    <input id="title" name="title" maxlength="100" required
+           value="{{ task.title if task else '' }}" placeholder="Ex.: Conferir entregas do turno">
+    <label for="description">Descrição</label>
+    <textarea id="description" name="description" rows="4"
+              placeholder="Detalhes da atividade">{{ task.description if task else '' }}</textarea>
+    <label for="priority">Prioridade</label>
+    <select id="priority" name="priority">
+      {% for p in ["Baixa", "Média", "Alta"] %}
+      <option value="{{ p }}" {% if task and task.priority == p %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+    {% if task %}
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      {% for s in ["A Fazer", "Em Progresso", "Concluído"] %}
+      <option value="{{ s }}" {% if task.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    <button class="button" type="submit">Salvar tarefa</button>
+  </form>
+</section>
+{% endblock %}

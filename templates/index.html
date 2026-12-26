@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Painel | TaskFlow{% endblock %}
+{% block content %}
+<section class="intro">
+  <div>
+    <p class="eyebrow">PAINEL DE CONTROLE</p>
+    <h1>Gerencie o fluxo de trabalho</h1>
+    <p class="muted">Organize tarefas, acompanhe prioridades e visualize o andamento.</p>
+  </div>
+  <a class="button" href="{{ url_for('create_task') }}">+ Nova tarefa</a>
+</section>
+
+<form class="filter" method="get">
+  <label for="status">Filtrar por status</label>
+  <select name="status" id="status">
+    {% for option in ["Todas", "A Fazer", "Em Progresso", "Concluído"] %}
+      <option value="{{ option }}" {% if selected_status == option %}selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+  </select>
+  <button class="button secondary" type="submit">Filtrar</button>
+</form>
+
+<section class="board">
+  {% for column in ["A Fazer", "Em Progresso", "Concluído"] %}
+  <div class="column">
+    <div class="column-heading">
+      <h2>{{ column }}</h2>
+      <span class="count">{{ tasks|selectattr("status", "equalto", column)|list|length }}</span>
+    </div>
+    {% for task in tasks if task.status == column %}
+    <article class="task-card">
+      <div class="card-top">
+        <span class="priority {{ task.priority|lower|replace('é','e') }}">{{ task.priority }}</span>
+        <span class="task-id">#{{ task.id }}</span>
+      </div>
+      <h3>{{ task.title }}</h3>
+      {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+      <div class="card-actions">
+        <a href="{{ url_for('edit_task', task_id=task.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}"
+              onsubmit="return confirm('Deseja excluir esta tarefa?')">
+          <button class="link-danger" type="submit">Excluir</button>
+        </form>
+      </div>
+    </article>
+    {% else %}
+      <p class="empty">Nenhuma tarefa nesta coluna.</p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

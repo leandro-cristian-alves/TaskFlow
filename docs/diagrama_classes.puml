@@ -1,0 +1,23 @@
+@startuml
+class Task {
+  +id: int
+  +title: str
+  +description: str
+  +priority: str
+  +status: str
+}
+class TaskRepository {
+  +create(title, description, priority)
+  +list(status)
+  +update(id, title, description, priority, status)
+  +delete(id)
+}
+class TaskController {
+  +index()
+  +create_task()
+  +edit_task(id)
+  +delete_task(id)
+}
+TaskController --> TaskRepository : utiliza
+TaskRepository "1" --> "*" Task : consulta e persiste
+@enduml
