@@ -58,3 +58,59 @@ Os testes automatizados verificam o carregamento da página inicial, o cadastro 
 
 ## Limitações da versão acadêmica
 A aplicação é uma demonstração local, sem autenticação, hospedagem pública, notificações ou sincronização multiusuário. O termo “tempo real” no cenário do cliente é tratado como objetivo futuro, não como funcionalidade já implementada nesta versão.
+
+
+
+## Funcionalidades implementadas
+
+O TaskFlow oferece as seguintes funcionalidades:
+
+- Cadastro de tarefas com título e descrição.
+- Definição de prioridade: Baixa, Média e Alta.
+- Organização das tarefas por status.
+- Edição de tarefas cadastradas.
+- Exclusão de tarefas.
+- Armazenamento local das informações utilizando SQLite.
+- Filtro de visualização por status.
+
+## Interface do sistema
+
+A interface foi desenvolvida com HTML e CSS, utilizando uma organização visual inspirada no método Kanban.
+
+O painel apresenta três colunas principais:
+
+- **A Fazer:** tarefas ainda não iniciadas.
+- **Em Progresso:** tarefas em execução.
+- **Concluído:** tarefas finalizadas.
+
+## Testes automatizados
+
+Os testes foram desenvolvidos utilizando a biblioteca Pytest.
+
+Foram realizados testes para verificar:
+
+- Carregamento da página inicial.
+- Cadastro de tarefas.
+- Validação de título obrigatório.
+- Atualização de tarefas.
+- Exclusão de tarefas.
+
+**Resultado local:** 6 testes aprovados.
+
+## Integração contínua
+
+O projeto utiliza GitHub Actions para executar automaticamente os testes a cada atualização enviada ao repositório.
+
+O fluxo de trabalho realiza:
+1. Configuração do ambiente Python.
+2. Instalação das dependências.
+3. Execução dos testes automatizados.
+4. Apresentação do resultado da execução.
+
+A última execução registrada no GitHub apresentou resultado positivo.
+
+## Considerações finais
+
+O desenvolvimento do TaskFlow permitiu aplicar conceitos de Engenharia de Software, incluindo levantamento de requisitos, organização de atividades com Kanban, desenvolvimento de aplicações web, persistência de dados, controle de versão e testes automatizados.
+
+O projeto demonstra como ferramentas simples e integradas podem auxiliar na organização de tarefas e no acompanhamento de processos operacionais.
