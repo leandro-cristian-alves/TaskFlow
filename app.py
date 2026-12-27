@@ -89,3 +89,44 @@ def delete_task(task_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+def test_edit_task_page_loads(client):
+    client.post("/tasks/new", data={
+        "title": "Tarefa para editar",
+        "description": "Descrição inicial"
+    })
+
+    import database
+
+    with flask_app.app_context():
+        task = database.get_db().execute(
+            "SELECT id FROM tasks WHERE title = ?",
+            ("Tarefa para editar",)
+        ).fetchone()
+
+    response = client.get(f"/tasks/{task['id']}/edit")
+
+    assert response.status_code == 200
+    assert b"Tarefa para editar" in response.data
+
+
+def test_delete_task(client):
+    client.post("/tasks/new", data={
+        "title": "Tarefa para excluir"
+    })
+
+    import database
+
+    with flask_app.app_context():
+        task = database.get_db().execute(
+            "SELECT id FROM tasks WHERE title = ?",
+            ("Tarefa para excluir",)
+        ).fetchone()
+
+    response = client.post(
+        f"/tasks/{task['id']}/delete",
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    assert b"Tarefa para excluir" not in response.data
+    
