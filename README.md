@@ -114,3 +114,6 @@ A última execução registrada no GitHub apresentou resultado positivo.
 O desenvolvimento do TaskFlow permitiu aplicar conceitos de Engenharia de Software, incluindo levantamento de requisitos, organização de atividades com Kanban, desenvolvimento de aplicações web, persistência de dados, controle de versão e testes automatizados.
 
 O projeto demonstra como ferramentas simples e integradas podem auxiliar na organização de tarefas e no acompanhamento de processos operacionais.
+
+## Requisitos do sistema
+Python 3 instalado e pip dispon�vel.
