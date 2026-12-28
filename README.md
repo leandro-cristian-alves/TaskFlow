@@ -123,3 +123,6 @@ Execute pip install -r requirements.txt para instalar as dependencias.
 
 ## Execucao
 Execute python app.py para iniciar o sistema localmente.
+
+## Banco de dados
+O projeto utiliza SQLite para armazenar as tarefas.
