@@ -120,3 +120,6 @@ Python 3 instalado e pip disponível.
 
 ## Instalacao
 Execute pip install -r requirements.txt para instalar as dependencias.
+
+## Execucao
+Execute python app.py para iniciar o sistema localmente.
