@@ -129,3 +129,6 @@ O projeto utiliza SQLite para armazenar as tarefas.
 
 ## Integracao continua
 O GitHub Actions executa os testes automaticamente a cada envio.
+
+## Funcionalidades
+Cadastro, edicao, exclusao e filtros de tarefas.
