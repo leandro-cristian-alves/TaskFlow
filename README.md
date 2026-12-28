@@ -117,3 +117,6 @@ O projeto demonstra como ferramentas simples e integradas podem auxiliar na orga
 
 ## Requisitos do sistema
 Python 3 instalado e pip disponível.
+
+## Instalacao
+Execute pip install -r requirements.txt para instalar as dependencias.
