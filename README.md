@@ -126,3 +126,6 @@ Execute python app.py para iniciar o sistema localmente.
 
 ## Banco de dados
 O projeto utiliza SQLite para armazenar as tarefas.
+
+## Integracao continua
+O GitHub Actions executa os testes automaticamente a cada envio.
